@@ -1,0 +1,106 @@
+/* Base Layout */
+:root {
+    --preview-bg: #e2e8f0;
+    --resume-width: 210mm;
+    --resume-height: 297mm;
+    
+    /* User Customizable - Default Values */
+    --theme-color: #1e293b;
+    --text-color: #334155;
+    --heading-color: #0f172a;
+    --heading-font: 'Inter', sans-serif;
+    --body-font: 'Inter', sans-serif;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+/* App UI Components */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+.sidebar-section {
+    @apply border-b border-slate-100 pb-6 mb-6;
+}
+
+.input-group {
+    @apply space-y-1 mb-4;
+}
+
+.input-label {
+    @apply text-[10px] font-bold text-slate-400 uppercase tracking-wider;
+}
+
+.form-input {
+    @apply w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm transition-all focus:ring-2 focus:ring-slate-200 focus:border-slate-400 outline-none;
+}
+
+/* Resume Preview Container */
+#preview-wrapper {
+    background-color: var(--preview-bg);
+    display: flex;
+    justify-content: center;
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+.resume-page {
+    width: var(--resume-width);
+    min-height: var(--resume-height);
+    background: white;
+    padding: 40px 50px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    line-height: 1.5;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Typography & Elements */
+.resume-page h1, .resume-page h2, .resume-page h3, .resume-page h4 {
+    font-family: var(--heading-font);
+    color: var(--heading-color);
+}
+
+.section-title {
+    @apply font-bold uppercase tracking-widest text-sm mb-4 mt-6;
+    color: var(--theme-color);
+}
+
+/* Border Styles Engine */
+.border-none { border: none !important; }
+.border-solid-thin { border-bottom: 1px solid var(--theme-color) !important; }
+.border-solid-thick { border-bottom: 3px solid var(--theme-color) !important; }
+.border-double-line { border-bottom: 4px double var(--theme-color) !important; }
+.border-dashed-line { border-bottom: 2px dashed var(--theme-color) !important; }
+.border-full-box { border: 1px solid var(--theme-color) !important; padding: 4px 8px !important; }
+
+/* Templates */
+.tpl-modern .section-title { @apply border-b-2 border-slate-100 pb-1; }
+
+.tpl-classic { text-align: center; }
+.tpl-classic .section-title { @apply border-y py-1; }
+.tpl-classic .exp-item { text-align: left; }
+
+.tpl-executive { @apply flex flex-col; }
+.tpl-executive header { @apply -mx-[50px] -mt-[40px] p-10 mb-8 bg-slate-900 text-white; }
+.tpl-executive header * { color: white !important; }
+
+/* Print Logic */
+@media print {
+    body * { visibility: hidden; }
+    #resume-preview, #resume-preview * { visibility: visible; }
+    #resume-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+}

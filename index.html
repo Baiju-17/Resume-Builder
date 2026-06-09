@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProResume - Professional Resume Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="flex flex-col h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b px-6 py-3 flex justify-between items-center z-50">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-slate-900 rounded-xl flex items-center justify-center text-white font-black italic">PR</div>
+            <h1 class="text-xl font-black tracking-tighter text-slate-900">ProResume <span class="text-[10px] font-bold text-slate-400 border px-1 rounded ml-1 uppercase">v2.0</span></h1>
+        </div>
+        <div class="flex items-center gap-3">
+            <button onclick="window.print()" class="bg-slate-900 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-slate-800 transition-all shadow-lg shadow-slate-200 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+                Export PDF
+            </button>
+        </div>
+    </nav>
+
+    <div class="flex flex-1 overflow-hidden">
+        
+        <!-- Left: Configuration & Layout Builder -->
+        <aside class="w-72 border-r bg-white overflow-y-auto p-6 custom-scrollbar">
+            
+            <div class="sidebar-section">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">1. Choose Template</h2>
+                <div class="space-y-2">
+                    <button onclick="setTemplate('modern')" class="tpl-btn w-full p-3 rounded-xl border text-left text-sm font-bold flex items-center justify-between hover:bg-slate-50 transition-all ring-2 ring-slate-400">
+                        Modern Minimalist <span>→</span>
+                    </button>
+                    <button onclick="setTemplate('classic')" class="tpl-btn w-full p-3 rounded-xl border text-left text-sm font-bold flex items-center justify-between hover:bg-slate-50 transition-all">
+                        Classic Corporate <span>→</span>
+                    </button>
+                    <button onclick="setTemplate('executive')" class="tpl-btn w-full p-3 rounded-xl border text-left text-sm font-bold flex items-center justify-between hover:bg-slate-50 transition-all">
+                        Executive Professional <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">2. Layout Builder</h2>
+                <div class="grid grid-cols-1 gap-2">
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Header</span>
+                        <input type="checkbox" id="toggle-header" onchange="toggleSection('header')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Summary</span>
+                        <input type="checkbox" id="toggle-summary" onchange="toggleSection('summary')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Experience</span>
+                        <input type="checkbox" id="toggle-experience" onchange="toggleSection('experience')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Projects</span>
+                        <input type="checkbox" id="toggle-projects" onchange="toggleSection('projects')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Education</span>
+                        <input type="checkbox" id="toggle-education" onchange="toggleSection('education')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Skills</span>
+                        <input type="checkbox" id="toggle-skills" onchange="toggleSection('skills')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                    <label class="flex items-center justify-between p-2 rounded-lg bg-slate-50 cursor-pointer hover:bg-slate-100">
+                        <span class="text-xs font-bold text-slate-700">Declaration</span>
+                        <input type="checkbox" id="toggle-declaration" onchange="toggleSection('declaration')" class="w-4 h-4 accent-slate-900">
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2 class="text-xs font-black text-slate-400 uppercase tracking-widest mb-4">3. Theme & Typography</h2>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="input-group">
+                            <label class="input-label">Theme</label>
+                            <input type="color" oninput="updateStyle('themeColor', this.value)" value="#1e293b" class="w-full h-8 rounded-lg cursor-pointer">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Headings</label>
+                            <input type="color" oninput="updateStyle('headingColor', this.value)" value="#0f172a" class="w-full h-8 rounded-lg cursor-pointer">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Heading Font</label>
+                        <select onchange="updateStyle('headingFont', this.value)" class="form-input text-xs">
+                            <option value="'Inter', sans-serif">Inter (Modern)</option>
+                            <option value="'Playfair Display', serif">Playfair (Classic)</option>
+                            <option value="'Montserrat', sans-serif">Montserrat (Bold)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Border Style</label>
+                        <select onchange="updateStyle('borderStyle', this.value)" class="form-input text-xs">
+                            <option value="border-solid-thin">Solid Thin</option>
+                            <option value="border-solid-thick">Solid Thick</option>
+                            <option value="border-double-line">Elegant Double</option>
+                            <option value="border-dashed-line">Dashed Accent</option>
+                            <option value="border-full-box">Boxed Title</option>
+                            <option value="border-none">No Border</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Middle: Form Inputs -->
+        <section class="flex-1 bg-white overflow-y-auto p-10 custom-scrollbar">
+            <div class="max-w-xl mx-auto space-y-12">
+                
+                <!-- Personal Details always on top -->
+                <div class="sidebar-section">
+                    <h2 class="text-2xl font-black mb-6">Personal Details</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="input-label">Full Name</label>
+                            <input type="text" data-field="name" class="form-input" oninput="state.data.name = this.value; updatePreview();">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Job Title</label>
+                            <input type="text" data-field="title" class="form-input" oninput="state.data.title = this.value; updatePreview();">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Email</label>
+                            <input type="email" data-field="email" class="form-input" oninput="state.data.email = this.value; updatePreview();">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Phone</label>
+                            <input type="text" data-field="phone" class="form-input" oninput="state.data.phone = this.value; updatePreview();">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section with Objectives -->
+                <div id="form-summary" class="sidebar-section">
+                    <div class="flex justify-between items-end mb-4">
+                        <h2 class="text-2xl font-black">Professional Summary</h2>
+                        <select onchange="applyObjective(this.value)" class="text-[10px] font-bold uppercase tracking-wider bg-slate-100 border-none rounded-lg px-2 py-1 outline-none">
+                            <option value="">Choose Template</option>
+                            <option value="tech">Tech / Engineering</option>
+                            <option value="pm">Project Management</option>
+                            <option value="sales">Sales & Marketing</option>
+                            <option value="creative">Design / Creative</option>
+                            <option value="finance">Finance / Analytics</option>
+                        </select>
+                    </div>
+                    <textarea id="summary-area" rows="5" class="form-input h-32 resize-none" oninput="state.data.summary = this.value; updatePreview();"></textarea>
+                </div>
+
+                <!-- Dynamic Sections Area -->
+                <div id="dynamic-form-sections" class="space-y-12"></div>
+
+            </div>
+        </section>
+
+        <!-- Right: Live Preview -->
+        <section id="preview-wrapper" class="w-[550px] custom-scrollbar">
+            <div id="resume-preview" class="resume-page tpl-modern">
+                <!-- Content generated by JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
